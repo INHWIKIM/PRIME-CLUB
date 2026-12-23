@@ -15,25 +15,28 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .hero-bg {
             position: relative;
-            background-color: #f0f4f8;
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(ellipse 85% 55% at 50% 0%, rgba(37, 99, 235, 0.10), transparent 70%),
+                linear-gradient(to right, rgba(30, 58, 138, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 58, 138, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
             overflow: hidden;
         }
         .hero-bg::before {
             content: '';
             position: absolute;
-            top: 50%;
+            top: 46%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            max-width: 150vw;
+            width: 760px;
+            height: 760px;
+            max-width: 140vw;
             background-image: url('favicon.png');
             background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
-            opacity: 0.03;
+            opacity: 0.035;
             pointer-events: none;
             z-index: 0;
         }
@@ -133,19 +136,52 @@
     </nav>
 
     <!-- Hero -->
-    <header class="hero-bg pt-32 pb-20 md:pt-40 md:pb-28 border-b border-gray-200">
+    <header class="hero-bg pt-36 pb-14 md:pt-40 md:pb-24 border-b border-gray-200/80">
+        <!-- 은은한 도시 스카이라인 실루엣 (하단 장식) -->
+        <svg class="absolute bottom-0 left-0 w-full h-20 md:h-28 text-primary opacity-[0.045] pointer-events-none" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+            <path d="M0,120 L0,85 L45,85 L45,55 L95,55 L95,90 L130,90 L130,35 L190,35 L190,75 L235,75 L235,48 L290,48 L290,95 L340,95 L340,22 L410,22 L410,80 L460,80 L460,52 L520,52 L520,88 L575,88 L575,15 L645,15 L645,70 L700,70 L700,42 L760,42 L760,85 L815,85 L815,28 L885,28 L885,78 L940,78 L940,50 L1005,50 L1005,88 L1060,88 L1060,36 L1130,36 L1130,76 L1200,76 L1200,120 Z"/>
+        </svg>
+
         <div class="hero-content max-w-5xl mx-auto px-4 text-center">
-            <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-primary text-sm font-semibold mb-4">수원대학교 도시부동산학과 학술·진로 동아리</span>
-            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6 leading-tight">
-                도시·부동산 분야의 <br class="hidden md:block"><span class="text-secondary">최상급 인재</span>로 성장하다
+            <div class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/90 border border-blue-200/80 shadow-sm text-primary text-xs sm:text-sm font-semibold mb-5">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>수원대학교 도시부동산학과 학술·진로 동아리</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-4 sm:mb-6 leading-[1.22]">
+                도시·부동산 분야의<br>
+                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">최상급 인재</span>로 성장하다
             </h1>
-            <p class="text-lg text-gray-500 max-w-xl mx-auto mb-10 leading-relaxed">
-                전공 지식 · 실무 역량 · 소통 능력 <br class="hidden md:block">
-                PRIME에서 취업 경쟁력을 완성하세요.
+            <p class="text-sm sm:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">
+                전공 지식 · 실무 역량 · 소통 능력<br>
+                실전 경험 기반 취업 경쟁력 완성
             </p>
-            <div class="flex justify-center gap-4">
-                <a href="#overview" class="bg-primary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition">알아보기</a>
-                <a href="#org" class="bg-white hover:bg-gray-50 text-primary font-bold py-3 px-8 rounded-lg shadow border border-gray-200 transition">운영 체계</a>
+            <div class="flex justify-center gap-3">
+                <a href="#overview" class="bg-primary hover:bg-blue-800 text-white text-sm sm:text-base font-bold py-3 px-6 sm:px-8 rounded-xl shadow-md transition">동아리 소개</a>
+                <a href="#org" class="bg-white/95 hover:bg-white text-primary text-sm sm:text-base font-bold py-3 px-6 sm:px-8 rounded-xl shadow-sm border border-gray-200 transition">운영진 보기</a>
+            </div>
+
+            <!-- 첫 화면 핵심 요약 배지 4종 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-3xl mx-auto mt-10 sm:mt-12 text-left">
+                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 01</p>
+                    <p class="text-sm font-bold text-gray-900">4대 실무 트랙</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">공모전 · 자격증 · 임장 · PT</p>
+                </div>
+                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 02</p>
+                    <p class="text-sm font-bold text-gray-900">현장 입지 분석</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">수원 · 광교 핵심 거점 답사</p>
+                </div>
+                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 03</p>
+                    <p class="text-sm font-bold text-gray-900">단계별 자격증</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">투운사 · 신분사 · 공인중개사</p>
+                </div>
+                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 04</p>
+                    <p class="text-sm font-bold text-gray-900">포트폴리오화</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">출품작 · 보고서 · 발표 기록</p>
+                </div>
             </div>
         </div>
     </header>
