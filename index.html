@@ -433,6 +433,23 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 수원·광교 임장 거점 인터랙티브 프리뷰 -->
+            <div class="mt-6 bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold text-secondary uppercase tracking-wider">Field Study Map</span>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-900">수원·광교 주요 임장 거점 분석 포인트</h3>
+                    </div>
+                    <p class="text-xs text-gray-400">거점을 선택해 현장 분석 주제를 확인해 보세요</p>
+                </div>
+
+                <!-- 노선형 인터랙티브 탭 버튼 -->
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-4" id="spot-tabs" role="tablist"></div>
+
+                <!-- 선택 거점 상세 카드 -->
+                <div id="spot-panel" class="bg-gray-50/90 border border-blue-100 rounded-xl p-4 sm:p-5 transition-opacity duration-200"></div>
+            </div>
         </div>
     </section>
 
@@ -914,6 +931,94 @@
             marqueeContainer.addEventListener('pointerup', endDrag);
             marqueeContainer.addEventListener('pointercancel', endDrag);
         }
+
+        const fieldSpots = [
+            {
+                id: 'suwon',
+                name: '수원역',
+                type: '광역 환승 · 복합상권',
+                zone: '1호선 · 수인분당선 · 광역 환승 결절점',
+                focus: '백화점·복합몰 상권과 로데오 가두상권 유동인구·업종 구조 비교 및 서수원권 개발 파급효과 조사',
+                tags: ['광역환승', '복합몰 vs 가두상권', '공실률', '서수원 개발계획'],
+                output: '역세권 상권 비교 리포트 · 유동인구 동선 맵'
+            },
+            {
+                id: 'gwanggyo',
+                name: '광교중앙역',
+                type: '계획신도시 · 업무·행정 복합',
+                zone: '신분당선 역세권 · 경기도청 융합타운 · 컨벤션',
+                focus: '광교신도시 행정·업무·주거 복합단지 가치 형성 요인 및 주상복합 스트리트 상권 MD 구조 분석',
+                tags: ['신도시 계획', '융합타운', '주상복합 리테일', '배후수요'],
+                output: '택지·입지 가치 분석서 · 상업시설 MD 조사표'
+            },
+            {
+                id: 'ingye',
+                name: '인계동',
+                type: '중심상업 · 오피스·청년주거',
+                zone: '수원시청역(수인분당선) 중심상업·업무 밀집권',
+                focus: '시청·오피스 배후 청년 1인가구 오피스텔 임대 시장 조사 및 주·야간 상권 활성화 패턴 비교',
+                tags: ['중심상업지역', '1인가구 오피스텔', '임대시세', '상권 변화'],
+                output: '청년주거·임대시장 브리핑 · 업종 분포도'
+            },
+            {
+                id: 'mangpo',
+                name: '망포역',
+                type: '산단 직주근접 · 주거벨트',
+                zone: '수인분당선 역세권 · 삼성디지털시티 배후 주거지',
+                focus: '대규모 산업단지 직주근접 주거단지의 시세 형성 요인 및 생활밀착형 근린상권 수요 분석',
+                tags: ['직주근접', '대단지 주거', '근린상권', '생활 인프라'],
+                output: '직주근접 주거지 입지 보고서 · 단지별 비교표'
+            },
+            {
+                id: 'yeongtong',
+                name: '영통역',
+                type: '택지지구 · 노후계획도시 정비',
+                zone: '수인분당선 · 신규 철도망 환승 추진 · 영통지구',
+                focus: '기존 계획 택지지구 정주여건 진단, 노후계획도시 정비 이슈 및 신규 철도 노선 호재 분석',
+                tags: ['노후계획도시 정비', '신규 철도망', '리모델링·재건축', '학원가 상권'],
+                output: '도시정비·교통 호재 카드뉴스 · PT 발표안'
+            }
+        ];
+
+        const spotTabsEl = document.getElementById('spot-tabs');
+        const spotPanelEl = document.getElementById('spot-panel');
+        let activeSpotIdx = 0;
+
+        function renderSpots(idx) {
+            activeSpotIdx = idx;
+            if (!spotTabsEl || !spotPanelEl) return;
+            spotTabsEl.innerHTML = fieldSpots.map((s, i) => {
+                const active = i === idx;
+                return `<button type="button" onclick="renderSpots(${i})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
+                    active
+                        ? 'bg-primary text-white shadow-sm'
+                        : 'bg-gray-100 text-gray-600 hover:bg-blue-50 hover:text-primary'
+                }">
+                    <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-blue-300' : 'bg-gray-400'}"></span>
+                    <span>${s.name}</span>
+                </button>`;
+            }).join('');
+
+            const cur = fieldSpots[idx];
+            spotPanelEl.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-base sm:text-lg font-extrabold text-primary">${cur.name}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-white border border-blue-200 text-primary text-[11px] font-bold">${cur.type}</span>
+                    </div>
+                    <span class="text-xs text-gray-500">${cur.zone}</span>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-3.5">${cur.focus}</p>
+                <div class="flex flex-wrap gap-1.5 mb-3.5">
+                    ${cur.tags.map(t => `<span class="px-2.5 py-0.5 bg-white border border-gray-200 text-gray-700 rounded-md text-xs font-medium">#${t}</span>`).join('')}
+                </div>
+                <div class="pt-3 border-t border-blue-100/80 flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-primary text-white text-[11px] font-bold">주요 산출물</span>
+                    <span class="text-xs text-primary font-semibold">${cur.output}</span>
+                </div>
+            `;
+        }
+        renderSpots(0);
 
         const obs = new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
