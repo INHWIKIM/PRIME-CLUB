@@ -44,29 +44,32 @@
         .mobile-menu.open { max-height: 400px; }
         .marquee-mask {
             overflow: hidden;
-            -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
-            mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+            touch-action: pan-y;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+        }
+        .marquee-mask.dragging {
+            cursor: grabbing;
         }
         .marquee-track {
             display: flex;
             width: max-content;
             will-change: transform;
-            animation: marquee-scroll 38s linear infinite;
         }
         .marquee-group {
             display: flex;
-            gap: 1.25rem;
-            padding-right: 1.25rem;
+            gap: 1rem;
+            padding-right: 1rem;
             flex-shrink: 0;
         }
-        @media (hover: hover) {
-            .marquee-mask:hover .marquee-track {
-                animation-play-state: paused;
+        @media (min-width: 640px) {
+            .marquee-group {
+                gap: 1.25rem;
+                padding-right: 1.25rem;
             }
-        }
-        @keyframes marquee-scroll {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
         }
     </style>
     <script>
@@ -246,46 +249,61 @@
             </div>
 
             <!-- 운영진 인물 슬라이드 -->
-            <div class="mb-16 reveal">
-                <h3 class="text-lg font-bold text-gray-900 mb-2 text-center">PRIME 운영진</h3>
-                <p class="text-xs text-gray-400 text-center mb-8">도시·부동산 실무 역량 성장을 이끄는 운영진</p>
+            <div class="mb-14 reveal">
+                <h3 class="text-lg font-bold text-gray-900 mb-1.5 text-center">PRIME 운영진</h3>
+                <p class="text-xs text-gray-400 text-center mb-6">좌우로 스와이프하여 운영진을 확인할 수 있습니다</p>
                 <div class="marquee-mask py-2" id="leader-marquee"></div>
             </div>
 
-            <!-- 조직도 -->
+            <!-- 조직도 (모바일·PC 공통 트리 구조) -->
             <div class="mb-16 reveal">
                 <h3 class="text-lg font-bold text-gray-900 mb-6 text-center">운영진 조직도</h3>
-                <div class="max-w-3xl mx-auto">
+                <div class="max-w-2xl mx-auto">
                     <!-- 실장 -->
                     <div class="flex justify-center">
-                        <div class="bg-primary text-white px-7 py-3 rounded-lg text-center shadow-sm">
-                            <p class="font-bold">실장 <span class="font-normal opacity-90 ml-1">오세현</span></p>
-                            <p class="text-xs opacity-75 mt-0.5">전체 운영 · 대외협력</p>
+                        <div class="bg-primary text-white px-6 sm:px-8 py-3 rounded-xl text-center shadow-sm min-w-[160px]">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-semibold">실장</span>
+                                <span class="font-bold text-base">오세현</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs opacity-80 mt-1">전체 운영 · 대외협력</p>
                         </div>
                     </div>
-                    <div class="flex justify-center"><div class="w-px h-6 bg-gray-300"></div></div>
+                    <div class="flex justify-center"><div class="w-0.5 h-5 bg-blue-200"></div></div>
                     <!-- 부실장 -->
                     <div class="flex justify-center">
-                        <div class="bg-secondary text-white px-7 py-3 rounded-lg text-center shadow-sm">
-                            <p class="font-bold">부실장 <span class="font-normal opacity-90 ml-1">이혁원</span></p>
-                            <p class="text-xs opacity-75 mt-0.5">내부 운영 · 회의록</p>
+                        <div class="bg-secondary text-white px-6 sm:px-8 py-3 rounded-xl text-center shadow-sm min-w-[160px]">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-semibold">부실장</span>
+                                <span class="font-bold text-base">이혁원</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs opacity-80 mt-1">내부 운영 · 회의록</p>
                         </div>
                     </div>
-                    <div class="flex justify-center"><div class="w-px h-6 bg-gray-300"></div></div>
-                    <div class="hidden sm:block w-2/3 h-px bg-gray-300 mx-auto"></div>
-                    <!-- 팀장들 -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-0">
-                        <div class="border-2 border-blue-200 bg-blue-50 px-3 py-3 rounded-lg text-center">
-                            <p class="text-sm font-bold text-gray-900">홍보팀장 <span class="font-medium text-primary ml-0.5">김겸</span></p>
-                            <p class="text-xs text-gray-500 mt-0.5">SNS · 콘텐츠</p>
+                    <!-- 트리 분기선 (모바일에서도 3열 가지 유지) -->
+                    <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
+                    <div class="relative grid grid-cols-3">
+                        <div class="absolute top-0 left-[16.666%] right-[16.666%] h-0.5 bg-blue-200"></div>
+                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
+                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
+                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
+                    </div>
+                    <!-- 팀장단 3열 카드 -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                        <div class="border border-blue-200 bg-blue-50/70 px-2 sm:px-4 py-3 rounded-xl text-center">
+                            <span class="inline-block text-[11px] font-bold text-primary bg-white border border-blue-100 px-2 py-0.5 rounded-full">홍보팀장</span>
+                            <p class="text-sm sm:text-base font-bold text-gray-900 mt-1">김겸</p>
+                            <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">SNS · 콘텐츠</p>
                         </div>
-                        <div class="border-2 border-blue-200 bg-blue-50 px-3 py-3 rounded-lg text-center">
-                            <p class="text-sm font-bold text-gray-900">기획팀장 <span class="font-medium text-primary ml-0.5">김인휘</span></p>
-                            <p class="text-xs text-gray-500 mt-0.5">공모전 · 답사</p>
+                        <div class="border border-blue-200 bg-blue-50/70 px-2 sm:px-4 py-3 rounded-xl text-center">
+                            <span class="inline-block text-[11px] font-bold text-primary bg-white border border-blue-100 px-2 py-0.5 rounded-full">기획팀장</span>
+                            <p class="text-sm sm:text-base font-bold text-gray-900 mt-1">김인휘</p>
+                            <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">공모전 · 답사</p>
                         </div>
-                        <div class="border-2 border-blue-200 bg-blue-50 px-3 py-3 rounded-lg text-center">
-                            <p class="text-sm font-bold text-gray-900">총무 <span class="font-medium text-primary ml-0.5">정지우</span></p>
-                            <p class="text-xs text-gray-500 mt-0.5">예산 · 회비 · 지원사업</p>
+                        <div class="border border-blue-200 bg-blue-50/70 px-2 sm:px-4 py-3 rounded-xl text-center">
+                            <span class="inline-block text-[11px] font-bold text-primary bg-white border border-blue-100 px-2 py-0.5 rounded-full">총무</span>
+                            <p class="text-sm sm:text-base font-bold text-gray-900 mt-1">정지우</p>
+                            <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">예산 · 지원사업</p>
                         </div>
                     </div>
                 </div>
@@ -607,7 +625,8 @@
                 img: 'leader_oh.jpg',
                 badgeClass: 'bg-primary text-white',
                 cardClass: 'border-2 border-primary/30 shadow-md',
-                imgClass: 'object-cover object-top'
+                frameClass: '',
+                imgClass: 'object-cover object-top scale-[1.09] origin-[50%_18%]'
             },
             {
                 role: '부실장',
@@ -616,7 +635,8 @@
                 img: 'leader_lee.jpg',
                 badgeClass: 'bg-secondary text-white',
                 cardClass: 'border border-blue-200 shadow-sm',
-                imgClass: 'object-cover object-top'
+                frameClass: '',
+                imgClass: 'object-cover object-top scale-[1.09] origin-[50%_16%]'
             },
             {
                 role: '홍보팀장',
@@ -625,6 +645,7 @@
                 img: 'leader_kimg.jpg',
                 badgeClass: 'bg-blue-50 text-primary border border-blue-200',
                 cardClass: 'border border-gray-200 shadow-sm',
+                frameClass: 'pt-2.5',
                 imgClass: 'object-cover object-top'
             },
             {
@@ -634,31 +655,91 @@
                 img: 'leader_kimih.jpg',
                 badgeClass: 'bg-blue-50 text-primary border border-blue-200',
                 cardClass: 'border border-gray-200 shadow-sm',
-                imgClass: 'object-cover object-top'
+                frameClass: '',
+                imgClass: 'object-cover object-top scale-[1.16] origin-[50%_12%]'
             }
         ];
 
         const marqueeContainer = document.getElementById('leader-marquee');
         if (marqueeContainer) {
             const renderCard = (m) => `
-                <div class="w-40 sm:w-48 shrink-0 rounded-2xl overflow-hidden bg-white ${m.cardClass}">
-                    <div class="aspect-[7/9] w-full bg-slate-50 overflow-hidden">
-                        <img src="${m.img}" alt="PRIME ${m.role} ${m.name}" class="w-full h-full ${m.imgClass}" loading="eager">
+                <div class="w-36 sm:w-48 shrink-0 rounded-2xl overflow-hidden bg-white ${m.cardClass}">
+                    <div class="aspect-[7/9] w-full bg-[#fefefe] overflow-hidden ${m.frameClass}">
+                        <img src="${m.img}" alt="PRIME ${m.role} ${m.name}" draggable="false" class="w-full h-full pointer-events-none ${m.imgClass}" loading="eager">
                     </div>
-                    <div class="p-3.5 text-center bg-white border-t border-gray-100">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight mb-1.5 ${m.badgeClass}">${m.role}</span>
-                        <p class="text-base font-bold text-gray-900">${m.name}</p>
+                    <div class="p-3 sm:p-3.5 text-center bg-white border-t border-gray-100">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight mb-1 ${m.badgeClass}">${m.role}</span>
+                        <p class="text-sm sm:text-base font-bold text-gray-900">${m.name}</p>
                         <p class="text-[11px] text-gray-400 mt-0.5">${m.desc}</p>
                     </div>
                 </div>
             `;
             const groupItems = [...leaders, ...leaders].map(renderCard).join('');
             marqueeContainer.innerHTML = `
-                <div class="marquee-track">
-                    <div class="marquee-group">${groupItems}</div>
+                <div class="marquee-track" id="leader-track">
+                    <div class="marquee-group" id="leader-group-a">${groupItems}</div>
                     <div class="marquee-group" aria-hidden="true">${groupItems}</div>
                 </div>
             `;
+
+            const track = document.getElementById('leader-track');
+            const groupA = document.getElementById('leader-group-a');
+            let offset = 0;
+            let isDragging = false;
+            let isHovered = false;
+            let resumeAt = 0;
+            let lastX = 0;
+            let lastTime = performance.now();
+            const speedPxPerSec = 38;
+
+            const wrapOffset = () => {
+                const w = groupA.offsetWidth;
+                if (w > 0) offset = ((offset % w) + w) % w;
+            };
+
+            const tick = (now) => {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                if (!isDragging && !isHovered && now >= resumeAt) {
+                    offset += speedPxPerSec * dt;
+                    wrapOffset();
+                    track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+                }
+                requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+
+            marqueeContainer.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(hover: hover)').matches) isHovered = true;
+            });
+            marqueeContainer.addEventListener('mouseleave', () => {
+                isHovered = false;
+            });
+
+            marqueeContainer.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                lastX = e.clientX;
+                marqueeContainer.classList.add('dragging');
+                if (marqueeContainer.setPointerCapture) {
+                    try { marqueeContainer.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+            });
+            marqueeContainer.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - lastX;
+                lastX = e.clientX;
+                offset -= dx;
+                wrapOffset();
+                track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+            });
+            const endDrag = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                marqueeContainer.classList.remove('dragging');
+                resumeAt = performance.now() + 900;
+            };
+            marqueeContainer.addEventListener('pointerup', endDrag);
+            marqueeContainer.addEventListener('pointercancel', endDrag);
         }
 
         const obs = new IntersectionObserver(entries => {
