@@ -15,11 +15,11 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .hero-bg {
             position: relative;
-            background-color: #f8fafc;
+            background-color: #FAF9F6;
             background-image:
-                radial-gradient(ellipse 85% 55% at 50% 0%, rgba(37, 99, 235, 0.10), transparent 70%),
-                linear-gradient(to right, rgba(30, 58, 138, 0.045) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 58, 138, 0.045) 1px, transparent 1px);
+                radial-gradient(ellipse 85% 55% at 50% 0%, rgba(167, 143, 85, 0.13), transparent 70%),
+                linear-gradient(to right, rgba(1, 24, 50, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(1, 24, 50, 0.04) 1px, transparent 1px);
             background-size: 100% 100%, 36px 36px, 36px 36px;
             overflow: hidden;
         }
@@ -29,14 +29,14 @@
             top: 46%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 760px;
-            height: 760px;
-            max-width: 140vw;
-            background-image: url('favicon.png');
+            width: 540px;
+            height: 540px;
+            max-width: 92vw;
+            background-image: url('logo_mark.png');
             background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
-            opacity: 0.035;
+            opacity: 0.04;
             pointer-events: none;
             z-index: 0;
         }
@@ -80,31 +80,36 @@
     </style>
     <script>
         tailwind.config = { theme: { extend: { colors: {
-            primary: '#1e3a8a',
-            secondary: '#2563eb',
+            primary: '#011832',
+            primaryHover: '#0c2747',
+            secondary: '#A78F55',
+            bronzeDark: '#8A723D',
+            bronzeLight: '#F7F4EC',
+            bronzeBorder: '#E5DEC9',
+            warmGray: '#FAF9F6',
         }}}}
     </script>
 </head>
 <body class="text-gray-800 antialiased bg-white break-keep">
 
     <!-- Nav -->
-    <nav class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 border-b border-gray-100">
         <div class="max-w-5xl mx-auto px-4 flex justify-between items-center h-16">
-            <a href="#" class="flex items-center gap-2">
-                <img src="favicon.png" alt="PRIME Logo" class="h-8 object-contain">
-                <span class="text-2xl font-bold text-primary tracking-tighter">PRIME.</span>
+            <a href="#" class="flex items-center gap-2.5">
+                <img src="logo_mark.png" alt="PRIME Logo" class="h-8 w-8 object-contain">
+                <span class="text-2xl font-bold text-primary tracking-tighter">PRIME<span class="text-secondary">.</span></span>
             </a>
             <div class="hidden md:flex gap-6 text-sm">
-                <a href="#overview" class="text-gray-500 hover:text-secondary font-medium transition">개요</a>
-                <a href="#goals" class="text-gray-500 hover:text-secondary font-medium transition">목표</a>
-                <a href="#org" class="text-gray-500 hover:text-secondary font-medium transition">운영 체계</a>
-                <a href="#detail" class="text-gray-500 hover:text-secondary font-medium transition">세부 활동</a>
-                <a href="#roadmap" class="text-gray-500 hover:text-secondary font-medium transition">로드맵</a>
-                <a href="#schedule" class="text-gray-500 hover:text-secondary font-medium transition">연간 계획</a>
-                <a href="#principles" class="text-gray-500 hover:text-secondary font-medium transition">운영 원칙</a>
-                <a href="#effects" class="text-gray-500 hover:text-secondary font-medium transition">기대 효과</a>
+                <a href="#overview" class="text-gray-600 hover:text-secondary font-medium transition">개요</a>
+                <a href="#goals" class="text-gray-600 hover:text-secondary font-medium transition">목표</a>
+                <a href="#org" class="text-gray-600 hover:text-secondary font-medium transition">운영 체계</a>
+                <a href="#detail" class="text-gray-600 hover:text-secondary font-medium transition">세부 활동</a>
+                <a href="#roadmap" class="text-gray-600 hover:text-secondary font-medium transition">로드맵</a>
+                <a href="#schedule" class="text-gray-600 hover:text-secondary font-medium transition">연간 계획</a>
+                <a href="#principles" class="text-gray-600 hover:text-secondary font-medium transition">운영 원칙</a>
+                <a href="#effects" class="text-gray-600 hover:text-secondary font-medium transition">기대 효과</a>
             </div>
-            <button class="md:hidden p-2" onclick="document.getElementById('mob').classList.toggle('open')">
+            <button class="md:hidden p-2 text-primary" onclick="document.getElementById('mob').classList.toggle('open')">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
         </div>
@@ -123,63 +128,63 @@
         <!-- 모바일 퀵 탭 네비게이션 -->
         <div class="md:hidden border-t border-gray-100 bg-white/95 overflow-x-auto no-scrollbar">
             <div class="flex items-center gap-1.5 px-3 py-2 text-xs whitespace-nowrap">
-                <a href="#overview" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">개요</a>
-                <a href="#goals" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">목표</a>
-                <a href="#org" class="px-3 py-1 rounded-full bg-blue-50 text-primary font-semibold transition">운영진</a>
-                <a href="#detail" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">세부 활동</a>
-                <a href="#roadmap" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">로드맵</a>
-                <a href="#schedule" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">연간 계획</a>
-                <a href="#principles" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">운영 원칙</a>
-                <a href="#effects" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-primary font-medium transition">기대 효과</a>
+                <a href="#overview" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">개요</a>
+                <a href="#goals" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">목표</a>
+                <a href="#org" class="px-3 py-1 rounded-full bg-bronzeLight text-primary border border-bronzeBorder/80 font-semibold transition">운영진</a>
+                <a href="#detail" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">세부 활동</a>
+                <a href="#roadmap" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">로드맵</a>
+                <a href="#schedule" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">연간 계획</a>
+                <a href="#principles" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">운영 원칙</a>
+                <a href="#effects" class="px-3 py-1 rounded-full bg-warmGray text-gray-700 hover:bg-bronzeLight hover:text-primary font-medium transition">기대 효과</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero -->
-    <header class="hero-bg pt-36 pb-14 md:pt-40 md:pb-24 border-b border-gray-200/80">
+    <header class="hero-bg pt-36 pb-14 md:pt-40 md:pb-24 border-b border-bronzeBorder/70">
         <!-- 은은한 도시 스카이라인 실루엣 (하단 장식) -->
         <svg class="absolute bottom-0 left-0 w-full h-20 md:h-28 text-primary opacity-[0.045] pointer-events-none" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
             <path d="M0,120 L0,85 L45,85 L45,55 L95,55 L95,90 L130,90 L130,35 L190,35 L190,75 L235,75 L235,48 L290,48 L290,95 L340,95 L340,22 L410,22 L410,80 L460,80 L460,52 L520,52 L520,88 L575,88 L575,15 L645,15 L645,70 L700,70 L700,42 L760,42 L760,85 L815,85 L815,28 L885,28 L885,78 L940,78 L940,50 L1005,50 L1005,88 L1060,88 L1060,36 L1130,36 L1130,76 L1200,76 L1200,120 Z"/>
         </svg>
 
         <div class="hero-content max-w-5xl mx-auto px-4 text-center">
-            <div class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/90 border border-blue-200/80 shadow-sm text-primary text-xs sm:text-sm font-semibold mb-5">
+            <div class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/95 border border-bronzeBorder shadow-sm text-primary text-xs sm:text-sm font-semibold mb-5">
                 <span class="w-2 h-2 rounded-full bg-secondary"></span>
                 <span>수원대학교 도시부동산학과 학술·진로 동아리</span>
             </div>
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-4 sm:mb-6 leading-[1.22]">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-primary tracking-tight mb-4 sm:mb-6 leading-[1.22]">
                 도시·부동산 분야의<br>
-                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">최상급 인재</span>로 성장하다
+                <span class="bg-gradient-to-r from-bronzeDark via-secondary to-bronzeDark bg-clip-text text-transparent">최상급 인재</span>로 성장하다
             </h1>
-            <p class="text-sm sm:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">
+            <p class="text-sm sm:text-lg text-gray-600 max-w-xl mx-auto mb-8 leading-relaxed">
                 전공 지식 · 실무 역량 · 소통 능력<br>
                 실전 경험 기반 취업 경쟁력 완성
             </p>
             <div class="flex justify-center gap-3">
-                <a href="#overview" class="bg-primary hover:bg-blue-800 text-white text-sm sm:text-base font-bold py-3 px-6 sm:px-8 rounded-xl shadow-md transition">동아리 소개</a>
-                <a href="#org" class="bg-white/95 hover:bg-white text-primary text-sm sm:text-base font-bold py-3 px-6 sm:px-8 rounded-xl shadow-sm border border-gray-200 transition">운영진 보기</a>
+                <a href="#overview" class="bg-primary hover:bg-primaryHover text-white text-sm sm:text-base font-bold py-3 px-6 sm:px-8 rounded-xl shadow-md transition">동아리 소개</a>
+                <a href="#org" class="bg-white hover:bg-bronzeLight text-primary text-sm sm:text-base font-bold py-3 px-6 sm:px-8 rounded-xl shadow-sm border border-bronzeBorder transition">운영진 보기</a>
             </div>
 
             <!-- 첫 화면 핵심 요약 배지 4종 -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-3xl mx-auto mt-10 sm:mt-12 text-left">
-                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
-                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 01</p>
-                    <p class="text-sm font-bold text-gray-900">4대 실무 트랙</p>
+                <div class="bg-white/90 backdrop-blur-sm border border-bronzeBorder/90 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-bronzeDark mb-0.5">TRACK 01</p>
+                    <p class="text-sm font-bold text-primary">4대 실무 트랙</p>
                     <p class="text-[11px] text-gray-500 mt-0.5">공모전 · 자격증 · 임장 · PT</p>
                 </div>
-                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
-                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 02</p>
-                    <p class="text-sm font-bold text-gray-900">현장 입지 분석</p>
+                <div class="bg-white/90 backdrop-blur-sm border border-bronzeBorder/90 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-bronzeDark mb-0.5">TRACK 02</p>
+                    <p class="text-sm font-bold text-primary">현장 입지 분석</p>
                     <p class="text-[11px] text-gray-500 mt-0.5">수원 · 광교 핵심 거점 답사</p>
                 </div>
-                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
-                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 03</p>
-                    <p class="text-sm font-bold text-gray-900">단계별 자격증</p>
+                <div class="bg-white/90 backdrop-blur-sm border border-bronzeBorder/90 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-bronzeDark mb-0.5">TRACK 03</p>
+                    <p class="text-sm font-bold text-primary">단계별 자격증</p>
                     <p class="text-[11px] text-gray-500 mt-0.5">투운사 · 신분사 · 공인중개사</p>
                 </div>
-                <div class="bg-white/85 backdrop-blur-sm border border-blue-100 rounded-xl p-3.5 shadow-sm">
-                    <p class="text-[11px] font-bold text-secondary mb-0.5">TRACK 04</p>
-                    <p class="text-sm font-bold text-gray-900">포트폴리오화</p>
+                <div class="bg-white/90 backdrop-blur-sm border border-bronzeBorder/90 rounded-xl p-3.5 shadow-sm">
+                    <p class="text-[11px] font-bold text-bronzeDark mb-0.5">TRACK 04</p>
+                    <p class="text-sm font-bold text-primary">포트폴리오화</p>
                     <p class="text-[11px] text-gray-500 mt-0.5">출품작 · 보고서 · 발표 기록</p>
                 </div>
             </div>
@@ -194,34 +199,37 @@
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="grid md:grid-cols-2 gap-6 items-stretch reveal">
-                <div class="bg-gray-50/80 border border-gray-200 rounded-2xl p-5 divide-y divide-gray-200/70 text-sm">
+                <div class="bg-warmGray border border-gray-200 rounded-2xl p-5 divide-y divide-gray-200/70 text-sm">
                     <div class="pb-3 flex items-start gap-4">
-                        <span class="font-bold text-gray-900 w-20 shrink-0">동아리명</span>
-                        <span class="text-gray-700 font-medium">프라임 (PRIME)</span>
+                        <span class="font-bold text-primary w-20 shrink-0">동아리명</span>
+                        <span class="text-gray-800 font-semibold">프라임 (PRIME)</span>
                     </div>
                     <div class="py-3 flex items-start gap-4">
-                        <span class="font-bold text-gray-900 w-20 shrink-0">소속</span>
+                        <span class="font-bold text-primary w-20 shrink-0">소속</span>
                         <span class="text-gray-600">수원대학교 도시부동산학과</span>
                     </div>
                     <div class="py-3 flex items-start gap-4">
-                        <span class="font-bold text-gray-900 w-20 shrink-0">성격</span>
+                        <span class="font-bold text-primary w-20 shrink-0">성격</span>
                         <span class="text-gray-600 leading-relaxed">공모전·자격증·현장조사·커뮤니케이션 결합 학술·진로 동아리</span>
                     </div>
                     <div class="pt-3 flex items-start gap-4">
-                        <span class="font-bold text-gray-900 w-20 shrink-0 pt-0.5">핵심 방향</span>
+                        <span class="font-bold text-primary w-20 shrink-0 pt-0.5">핵심 방향</span>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2.5 py-0.5 bg-white border border-blue-100 text-primary rounded-md text-xs font-semibold">공모전 실적</span>
-                            <span class="px-2.5 py-0.5 bg-white border border-blue-100 text-primary rounded-md text-xs font-semibold">자격증 역량</span>
-                            <span class="px-2.5 py-0.5 bg-white border border-blue-100 text-primary rounded-md text-xs font-semibold">현장분석</span>
-                            <span class="px-2.5 py-0.5 bg-white border border-blue-100 text-primary rounded-md text-xs font-semibold">발표·마케팅</span>
+                            <span class="px-2.5 py-0.5 bg-white border border-bronzeBorder text-primary rounded-md text-xs font-semibold">공모전 실적</span>
+                            <span class="px-2.5 py-0.5 bg-white border border-bronzeBorder text-primary rounded-md text-xs font-semibold">자격증 역량</span>
+                            <span class="px-2.5 py-0.5 bg-white border border-bronzeBorder text-primary rounded-md text-xs font-semibold">현장분석</span>
+                            <span class="px-2.5 py-0.5 bg-white border border-bronzeBorder text-primary rounded-md text-xs font-semibold">발표·마케팅</span>
                         </div>
                     </div>
                 </div>
-                <div class="bg-blue-50/90 border border-blue-100 p-6 rounded-2xl flex flex-col justify-center">
-                    <h3 class="font-bold text-primary mb-2">명칭의 의미</h3>
+                <div class="bg-bronzeLight border border-bronzeBorder p-6 rounded-2xl flex flex-col justify-center">
+                    <h3 class="font-bold text-primary mb-2 flex items-center gap-2">
+                        <span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+                        <span>명칭의 의미</span>
+                    </h3>
                     <p class="text-sm text-gray-700 leading-relaxed">
-                        <strong>PRIME</strong> — 부동산 용어로 '최상급 입지·가치'를 뜻하는 표현. <br class="hidden md:block">
-                        도시·부동산 분야의 <strong>핵심 인재</strong> 양성 지향.
+                        <strong class="text-primary">PRIME</strong> — 부동산 용어로 '최상급 입지·가치'를 뜻하는 표현. <br class="hidden md:block">
+                        도시·부동산 분야의 <strong class="text-bronzeDark">핵심 인재</strong> 양성 지향.
                     </p>
                 </div>
             </div>
@@ -229,10 +237,10 @@
     </section>
 
     <!-- 2. 목적 및 목표 -->
-    <section id="goals" class="py-20 bg-gray-50">
+    <section id="goals" class="py-20 bg-warmGray">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">활동 목적 및 목표</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">활동 목적 및 목표</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal">
@@ -240,12 +248,12 @@
                     <div>
                         <div class="flex items-center gap-2.5 mb-2.5">
                             <span class="px-2 py-0.5 rounded-md bg-primary text-white text-xs font-bold">01</span>
-                            <h3 class="font-bold text-gray-900 text-base">공모전·프로젝트</h3>
+                            <h3 class="font-bold text-primary text-base">공모전·프로젝트</h3>
                         </div>
                         <p class="text-sm text-gray-600 leading-relaxed">교내외 공모전 팀 참여, 보고서·PPT·발표 역량 강화</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
-                        <span class="text-[11px] font-bold text-primary bg-blue-50 px-2 py-0.5 rounded shrink-0">성과 지표</span>
+                        <span class="text-[11px] font-bold text-bronzeDark bg-bronzeLight border border-bronzeBorder/80 px-2 py-0.5 rounded shrink-0">성과 지표</span>
                         <span class="text-xs text-gray-500">탐색·지원 건수, 수상 실적</span>
                     </div>
                 </div>
@@ -253,12 +261,12 @@
                     <div>
                         <div class="flex items-center gap-2.5 mb-2.5">
                             <span class="px-2 py-0.5 rounded-md bg-primary text-white text-xs font-bold">02</span>
-                            <h3 class="font-bold text-gray-900 text-base">자격증 학습</h3>
+                            <h3 class="font-bold text-primary text-base">자격증 학습</h3>
                         </div>
                         <p class="text-sm text-gray-600 leading-relaxed">투자자산운용사 · 신용분석사 및 공인중개사 학술 스터디 운영</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
-                        <span class="text-[11px] font-bold text-primary bg-blue-50 px-2 py-0.5 rounded shrink-0">성과 지표</span>
+                        <span class="text-[11px] font-bold text-bronzeDark bg-bronzeLight border border-bronzeBorder/80 px-2 py-0.5 rounded shrink-0">성과 지표</span>
                         <span class="text-xs text-gray-500">진도율, 모의고사, 합격 인원</span>
                     </div>
                 </div>
@@ -266,12 +274,12 @@
                     <div>
                         <div class="flex items-center gap-2.5 mb-2.5">
                             <span class="px-2 py-0.5 rounded-md bg-primary text-white text-xs font-bold">03</span>
-                            <h3 class="font-bold text-gray-900 text-base">현장 분석</h3>
+                            <h3 class="font-bold text-primary text-base">현장 분석</h3>
                         </div>
                         <p class="text-sm text-gray-600 leading-relaxed">수원·광교 생활권 상권·역세권·주거지·개발사업 직접 조사</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
-                        <span class="text-[11px] font-bold text-primary bg-blue-50 px-2 py-0.5 rounded shrink-0">성과 지표</span>
+                        <span class="text-[11px] font-bold text-bronzeDark bg-bronzeLight border border-bronzeBorder/80 px-2 py-0.5 rounded shrink-0">성과 지표</span>
                         <span class="text-xs text-gray-500">답사 횟수, 입지분석 보고서</span>
                     </div>
                 </div>
@@ -279,12 +287,12 @@
                     <div>
                         <div class="flex items-center gap-2.5 mb-2.5">
                             <span class="px-2 py-0.5 rounded-md bg-primary text-white text-xs font-bold">04</span>
-                            <h3 class="font-bold text-gray-900 text-base">커뮤니케이션</h3>
+                            <h3 class="font-bold text-primary text-base">커뮤니케이션</h3>
                         </div>
                         <p class="text-sm text-gray-600 leading-relaxed">데이터 기반 부동산 이슈 설명 · 설득력 확보</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
-                        <span class="text-[11px] font-bold text-primary bg-blue-50 px-2 py-0.5 rounded shrink-0">성과 지표</span>
+                        <span class="text-[11px] font-bold text-bronzeDark bg-bronzeLight border border-bronzeBorder/80 px-2 py-0.5 rounded shrink-0">성과 지표</span>
                         <span class="text-xs text-gray-500">발표·콘텐츠 수, 모의 PT 참여</span>
                     </div>
                 </div>
@@ -296,65 +304,65 @@
     <section id="org" class="py-20 bg-white">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">운영 체계</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">운영 체계</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
 
             <!-- 운영진 인물 슬라이드 -->
             <div class="mb-14 reveal">
-                <h3 class="text-lg font-bold text-gray-900 mb-1.5 text-center">PRIME 운영진</h3>
+                <h3 class="text-lg font-bold text-primary mb-1.5 text-center">PRIME 운영진</h3>
                 <p class="text-xs text-gray-400 text-center mb-6">좌우로 스와이프하여 운영진을 확인할 수 있습니다</p>
                 <div class="marquee-mask py-2" id="leader-marquee"></div>
             </div>
 
             <!-- 조직도 (모바일·PC 공통 트리 구조) -->
             <div class="mb-16 reveal">
-                <h3 class="text-lg font-bold text-gray-900 mb-6 text-center">운영진 조직도</h3>
+                <h3 class="text-lg font-bold text-primary mb-6 text-center">운영진 조직도</h3>
                 <div class="max-w-2xl mx-auto">
                     <!-- 실장 -->
                     <div class="flex justify-center">
-                        <div class="bg-primary text-white px-6 sm:px-8 py-3 rounded-xl text-center shadow-sm min-w-[160px]">
+                        <div class="bg-primary text-white px-6 sm:px-8 py-3 rounded-xl text-center shadow-sm min-w-[160px] border border-primary">
                             <div class="flex items-center justify-center gap-1.5">
-                                <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-semibold">실장</span>
+                                <span class="text-xs bg-secondary/30 text-[#F5EAD0] px-2 py-0.5 rounded font-semibold">실장</span>
                                 <span class="font-bold text-base">오세현</span>
                             </div>
                             <p class="text-[11px] sm:text-xs opacity-80 mt-1">전체 운영 · 대외협력</p>
                         </div>
                     </div>
-                    <div class="flex justify-center"><div class="w-0.5 h-5 bg-blue-200"></div></div>
+                    <div class="flex justify-center"><div class="w-0.5 h-5 bg-bronzeBorder"></div></div>
                     <!-- 부실장 -->
                     <div class="flex justify-center">
                         <div class="bg-secondary text-white px-6 sm:px-8 py-3 rounded-xl text-center shadow-sm min-w-[160px]">
                             <div class="flex items-center justify-center gap-1.5">
-                                <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-semibold">부실장</span>
+                                <span class="text-xs bg-white/20 px-2 py-0.5 rounded font-semibold">부실장</span>
                                 <span class="font-bold text-base">이혁원</span>
                             </div>
-                            <p class="text-[11px] sm:text-xs opacity-80 mt-1">내부 운영 · 회의록</p>
+                            <p class="text-[11px] sm:text-xs opacity-90 mt-1">내부 운영 · 회의록</p>
                         </div>
                     </div>
                     <!-- 트리 분기선 (모바일에서도 3열 가지 유지) -->
-                    <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
+                    <div class="flex justify-center"><div class="w-0.5 h-4 bg-bronzeBorder"></div></div>
                     <div class="relative grid grid-cols-3">
-                        <div class="absolute top-0 left-[16.666%] right-[16.666%] h-0.5 bg-blue-200"></div>
-                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
-                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
-                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-blue-200"></div></div>
+                        <div class="absolute top-0 left-[16.666%] right-[16.666%] h-0.5 bg-bronzeBorder"></div>
+                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-bronzeBorder"></div></div>
+                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-bronzeBorder"></div></div>
+                        <div class="flex justify-center"><div class="w-0.5 h-4 bg-bronzeBorder"></div></div>
                     </div>
                     <!-- 팀장단 3열 카드 -->
                     <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                        <div class="border border-blue-200 bg-blue-50/70 px-2 sm:px-4 py-3 rounded-xl text-center">
-                            <span class="inline-block text-[11px] font-bold text-primary bg-white border border-blue-100 px-2 py-0.5 rounded-full">홍보팀장</span>
-                            <p class="text-sm sm:text-base font-bold text-gray-900 mt-1">김겸</p>
+                        <div class="border border-bronzeBorder bg-bronzeLight px-2 sm:px-4 py-3 rounded-xl text-center">
+                            <span class="inline-block text-[11px] font-bold text-bronzeDark bg-white border border-bronzeBorder px-2 py-0.5 rounded-full">홍보팀장</span>
+                            <p class="text-sm sm:text-base font-bold text-primary mt-1">김겸</p>
                             <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">SNS · 콘텐츠</p>
                         </div>
-                        <div class="border border-blue-200 bg-blue-50/70 px-2 sm:px-4 py-3 rounded-xl text-center">
-                            <span class="inline-block text-[11px] font-bold text-primary bg-white border border-blue-100 px-2 py-0.5 rounded-full">기획팀장</span>
-                            <p class="text-sm sm:text-base font-bold text-gray-900 mt-1">김인휘</p>
+                        <div class="border border-bronzeBorder bg-bronzeLight px-2 sm:px-4 py-3 rounded-xl text-center">
+                            <span class="inline-block text-[11px] font-bold text-bronzeDark bg-white border border-bronzeBorder px-2 py-0.5 rounded-full">기획팀장</span>
+                            <p class="text-sm sm:text-base font-bold text-primary mt-1">김인휘</p>
                             <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">공모전 · 답사</p>
                         </div>
-                        <div class="border border-blue-200 bg-blue-50/70 px-2 sm:px-4 py-3 rounded-xl text-center">
-                            <span class="inline-block text-[11px] font-bold text-primary bg-white border border-blue-100 px-2 py-0.5 rounded-full">총무</span>
-                            <p class="text-sm sm:text-base font-bold text-gray-900 mt-1">정지우</p>
+                        <div class="border border-bronzeBorder bg-bronzeLight px-2 sm:px-4 py-3 rounded-xl text-center">
+                            <span class="inline-block text-[11px] font-bold text-bronzeDark bg-white border border-bronzeBorder px-2 py-0.5 rounded-full">총무</span>
+                            <p class="text-sm sm:text-base font-bold text-primary mt-1">정지우</p>
                             <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">예산 · 지원사업</p>
                         </div>
                     </div>
@@ -362,44 +370,44 @@
             </div>
 
             <!-- 활동 부문 -->
-            <h3 class="text-lg font-bold text-gray-900 mb-6 text-center reveal">활동 부문별 팀 구성</h3>
+            <h3 class="text-lg font-bold text-primary mb-6 text-center reveal">활동 부문별 팀 구성</h3>
             <div class="grid md:grid-cols-2 gap-5 reveal">
-                <div class="border border-gray-200 rounded-xl p-5 hover:shadow-sm transition">
-                    <h4 class="font-bold text-gray-900 mb-1">공모전·프로젝트팀</h4>
+                <div class="border border-gray-200 rounded-xl p-5 hover:border-bronzeBorder transition">
+                    <h4 class="font-bold text-primary mb-1">공모전·프로젝트팀</h4>
                     <p class="text-sm text-gray-500 mb-3">공모전 탐색 → 팀 구성 → 자료조사 → 보고서·PPT → 모의발표</p>
-                    <p class="text-xs text-primary font-semibold bg-blue-50 px-3 py-1.5 rounded">결과물: 출품작, 발표자료, 참가·수상 이력, 회고보고서</p>
+                    <p class="text-xs text-bronzeDark font-semibold bg-bronzeLight border border-bronzeBorder/70 px-3 py-1.5 rounded">결과물: 출품작, 발표자료, 참가·수상 이력, 회고보고서</p>
                 </div>
-                <div class="border border-gray-200 rounded-xl p-5 hover:shadow-sm transition">
-                    <h4 class="font-bold text-gray-900 mb-1">자격증 학습팀</h4>
+                <div class="border border-gray-200 rounded-xl p-5 hover:border-bronzeBorder transition">
+                    <h4 class="font-bold text-primary mb-1">자격증 학습팀</h4>
                     <p class="text-sm text-gray-500 mb-3">신용분석사·투자자산운용사 스터디, 공인중개사 기초 학술학습</p>
-                    <p class="text-xs text-primary font-semibold bg-blue-50 px-3 py-1.5 rounded">결과물: 주간 학습표, 요약노트, 문제풀이 자료, 합격 후기</p>
+                    <p class="text-xs text-bronzeDark font-semibold bg-bronzeLight border border-bronzeBorder/70 px-3 py-1.5 rounded">결과물: 주간 학습표, 요약노트, 문제풀이 자료, 합격 후기</p>
                 </div>
-                <div class="border border-gray-200 rounded-xl p-5 hover:shadow-sm transition">
-                    <h4 class="font-bold text-gray-900 mb-1">마케팅·커뮤니케이션팀</h4>
+                <div class="border border-gray-200 rounded-xl p-5 hover:border-bronzeBorder transition">
+                    <h4 class="font-bold text-primary mb-1">마케팅·커뮤니케이션팀</h4>
                     <p class="text-sm text-gray-500 mb-3">부동산 카드뉴스, 이슈 브리핑, 발표·피칭 훈련, SNS 운영</p>
-                    <p class="text-xs text-primary font-semibold bg-blue-50 px-3 py-1.5 rounded">결과물: 카드뉴스, 발표 영상, 홍보물, 개인 포트폴리오</p>
+                    <p class="text-xs text-bronzeDark font-semibold bg-bronzeLight border border-bronzeBorder/70 px-3 py-1.5 rounded">결과물: 카드뉴스, 발표 영상, 홍보물, 개인 포트폴리오</p>
                 </div>
-                <div class="border border-gray-200 rounded-xl p-5 hover:shadow-sm transition">
-                    <h4 class="font-bold text-gray-900 mb-1">현장조사·답사팀</h4>
+                <div class="border border-gray-200 rounded-xl p-5 hover:border-bronzeBorder transition">
+                    <h4 class="font-bold text-primary mb-1">현장조사·답사팀</h4>
                     <p class="text-sm text-gray-500 mb-3">상권·역세권·신도시·재개발 지역 조사, 임장 보고서 작성</p>
-                    <p class="text-xs text-primary font-semibold bg-blue-50 px-3 py-1.5 rounded">결과물: 입지분석 지도, 답사보고서, 현장 사진자료</p>
+                    <p class="text-xs text-bronzeDark font-semibold bg-bronzeLight border border-bronzeBorder/70 px-3 py-1.5 rounded">결과물: 입지분석 지도, 답사보고서, 현장 사진자료</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 4. 세부 활동 방향 -->
-    <section id="detail" class="py-20 bg-gray-50">
+    <section id="detail" class="py-20 bg-warmGray">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">세부 활동 방향</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">세부 활동 방향</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="grid md:grid-cols-2 gap-5 reveal">
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h4 class="font-bold text-primary mb-3 text-lg">공모전 운영</h4>
                     <p class="text-sm text-gray-600 mb-3">매월 첫째 주 정보 수집 → 적합성·난이도 기준 분류 → 3~5인 팀 구성</p>
-                    <p class="text-xs text-gray-500 leading-relaxed">주제 분석 → 현장조사 → 자료조사 → 아이디어 → 보고서·PPT → 모의발표 → 제출 → <span class="font-bold text-primary">회고</span></p>
+                    <p class="text-xs text-gray-500 leading-relaxed">주제 분석 → 현장조사 → 자료조사 → 아이디어 → 보고서·PPT → 모의발표 → 제출 → <span class="font-bold text-bronzeDark">회고</span></p>
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h4 class="font-bold text-primary mb-3 text-lg">자격증 학습</h4>
@@ -411,25 +419,25 @@
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h4 class="font-bold text-primary mb-3 text-lg">현장답사 및 입지분석</h4>
-                    <p class="text-sm text-gray-600 mb-2">수원역 · 광교중앙역 · 인계동 · 망포역 · 영통역 등</p>
+                    <p class="text-sm text-gray-600 mb-2.5">수원역 · 광교중앙역 · 인계동 · 망포역 · 영통역 등</p>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">유동인구</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">업종 구성</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">공실률</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">대중교통</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">개발계획</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">주거환경</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">유동인구</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">업종 구성</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">공실률</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">대중교통</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">개발계획</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">주거환경</span>
                     </div>
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h4 class="font-bold text-primary mb-3 text-lg">커뮤니케이션 역량</h4>
-                    <p class="text-sm text-gray-600 mb-2">월 1회 이슈 브리핑 + 프라임 PT 데이</p>
+                    <p class="text-sm text-gray-600 mb-2.5">월 1회 이슈 브리핑 + 프라임 PT 데이</p>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">청년주거</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">신도시</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">상권 변화</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">도시재생</span>
-                        <span class="px-2 py-0.5 bg-blue-50 text-primary rounded text-xs">부동산금융</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">청년주거</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">신도시</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">상권 변화</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">도시재생</span>
+                        <span class="px-2 py-0.5 bg-bronzeLight border border-bronzeBorder/70 text-bronzeDark rounded text-xs font-medium">부동산금융</span>
                     </div>
                 </div>
             </div>
@@ -438,8 +446,8 @@
             <div class="mt-6 bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
                     <div>
-                        <span class="inline-block text-[11px] font-bold text-secondary uppercase tracking-wider">Field Study Map</span>
-                        <h3 class="text-base sm:text-lg font-bold text-gray-900">수원·광교 주요 임장 거점 분석 포인트</h3>
+                        <span class="inline-block text-[11px] font-bold text-bronzeDark uppercase tracking-wider">Field Study Map</span>
+                        <h3 class="text-base sm:text-lg font-bold text-primary">수원·광교 주요 임장 거점 분석 포인트</h3>
                     </div>
                     <p class="text-xs text-gray-400">거점을 선택해 현장 분석 주제를 확인해 보세요</p>
                 </div>
@@ -448,7 +456,7 @@
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-4" id="spot-tabs" role="tablist"></div>
 
                 <!-- 선택 거점 상세 카드 -->
-                <div id="spot-panel" class="bg-gray-50/90 border border-blue-100 rounded-xl p-4 sm:p-5 transition-opacity duration-200"></div>
+                <div id="spot-panel" class="bg-warmGray border border-bronzeBorder rounded-xl p-4 sm:p-5 transition-opacity duration-200"></div>
             </div>
         </div>
     </section>
@@ -457,46 +465,46 @@
     <section id="roadmap" class="py-20 bg-white">
         <div class="max-w-4xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">자격증 학습 로드맵</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">자격증 학습 로드맵</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="space-y-4 reveal">
                 <div class="flex flex-col md:flex-row rounded-xl overflow-hidden border border-gray-200">
                     <div class="bg-primary text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
-                        <span class="text-xs font-bold opacity-70">STEP 1</span>
+                        <span class="text-xs font-bold text-secondary">STEP 1</span>
                         <h3 class="font-bold mt-0.5">기초 역량</h3>
                     </div>
-                    <div class="p-5 flex-1 bg-gray-50">
+                    <div class="p-5 flex-1 bg-warmGray">
                         <p class="font-semibold text-gray-900 text-sm">부동산학개론 · 부동산경제론 · 투자론 · 도시계획 기초 · 경제금융 시사</p>
                         <p class="text-gray-500 text-xs mt-1">전공 복습, 이슈 브리핑, 엑셀·PPT·데이터 시각화 기초</p>
                     </div>
                 </div>
                 <div class="flex flex-col md:flex-row rounded-xl overflow-hidden border border-gray-200">
-                    <div class="bg-secondary text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
-                        <span class="text-xs font-bold opacity-70">STEP 2</span>
+                    <div class="bg-[#122A46] text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
+                        <span class="text-xs font-bold text-[#D9C38E]">STEP 2</span>
                         <h3 class="font-bold mt-0.5">단기 목표</h3>
                     </div>
-                    <div class="p-5 flex-1 bg-gray-50">
+                    <div class="p-5 flex-1 bg-warmGray">
                         <p class="font-semibold text-gray-900 text-sm">투자자산운용사 · 신용분석사 및 진로별 연계 자격증</p>
                         <p class="text-gray-500 text-xs mt-1">주 1~2회 스터디, 주간 진도표, 기출·모의문제 풀이</p>
                     </div>
                 </div>
                 <div class="flex flex-col md:flex-row rounded-xl overflow-hidden border border-gray-200">
-                    <div class="bg-blue-500 text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
-                        <span class="text-xs font-bold opacity-70">STEP 3</span>
+                    <div class="bg-bronzeDark text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
+                        <span class="text-xs font-bold opacity-80">STEP 3</span>
                         <h3 class="font-bold mt-0.5">중장기 목표</h3>
                     </div>
-                    <div class="p-5 flex-1 bg-gray-50">
+                    <div class="p-5 flex-1 bg-warmGray">
                         <p class="font-semibold text-gray-900 text-sm">공인중개사 학술 스터디 — 민법 기초 · 공인중개사법령 · 부동산학개론</p>
                         <p class="text-gray-500 text-xs mt-1">방학 집중학습, 정기 모의고사, 사례·판례 중심 토론</p>
                     </div>
                 </div>
                 <div class="flex flex-col md:flex-row rounded-xl overflow-hidden border border-gray-200">
-                    <div class="bg-blue-400 text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
-                        <span class="text-xs font-bold opacity-70">STEP 4</span>
+                    <div class="bg-secondary text-white p-5 md:w-44 flex flex-col justify-center items-center text-center shrink-0">
+                        <span class="text-xs font-bold opacity-85">STEP 4</span>
                         <h3 class="font-bold mt-0.5">진로별 심화</h3>
                     </div>
-                    <div class="p-5 flex-1 bg-gray-50">
+                    <div class="p-5 flex-1 bg-warmGray">
                         <p class="font-semibold text-gray-900 text-sm">개발 · PF · 금융 · 리츠 · 중개 · 자산관리 · 공공기관 등 진로별 역량</p>
                         <p class="text-gray-500 text-xs mt-1">현직자 멘토링, 직무 분석, 포트폴리오 및 모의면접</p>
                     </div>
@@ -507,83 +515,83 @@
     </section>
 
     <!-- 6. 연간 활동계획 -->
-    <section id="schedule" class="py-20 bg-gray-50">
+    <section id="schedule" class="py-20 bg-warmGray">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">연간 활동계획</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">연간 활동계획</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="max-w-3xl mx-auto reveal">
-                <div class="relative pl-6 sm:pl-8 border-l-2 border-blue-200 space-y-4">
+                <div class="relative pl-6 sm:pl-8 border-l-2 border-bronzeBorder space-y-4">
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">10월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">회원명부 · 회칙 · 연간계획서</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">회원명부 · 회칙 · 연간계획서</span>
                         </div>
                         <p class="text-sm text-gray-700">회원 모집, 운영진 구성, 진로 조사, 연간 일정 수립</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">11~12월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">공모전 캘린더 · 답사보고서</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">공모전 캘린더 · 답사보고서</span>
                         </div>
                         <p class="text-sm text-gray-700">부동산 기초 특강, 공모전 정보 수집, 첫 현장답사</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">1~3월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">팀별 주제계획서 · 주간 학습표</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">팀별 주제계획서 · 주간 학습표</span>
                         </div>
                         <p class="text-sm text-gray-700">공모전 팀 구성, 투자자산운용사·신용분석사 스터디</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">4월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">중간 발표자료 · 피드백 기록</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">중간 발표자료 · 피드백 기록</span>
                         </div>
                         <p class="text-sm text-gray-700">공모전 자료조사·발표훈련, 부동산 이슈 브리핑</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">5~8월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">출품작 · 학습노트 · 멘토링 보고서</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">출품작 · 학습노트 · 멘토링 보고서</span>
                         </div>
                         <p class="text-sm text-gray-700">방학 집중 스터디, 공모전 출품, 현직자·졸업생 멘토링</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">9월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">입지분석 보고서 · 카드뉴스</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">입지분석 보고서 · 카드뉴스</span>
                         </div>
                         <p class="text-sm text-gray-700">2학기 신규 모집, 수원·광교 생활권 분석 프로젝트</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">10월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">요약자료 · 발표 영상</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">요약자료 · 발표 영상</span>
                         </div>
                         <p class="text-sm text-gray-700">공인중개사 기초 학술 스터디, 모의 PT·면접</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">11월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">학술제·발표회 자료</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">학술제·발표회 자료</span>
                         </div>
                         <p class="text-sm text-gray-700">학과 연계 세미나, 연말 공모전 도전, 성과 정리</p>
                     </div>
                     <div class="relative bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-gray-50"></span>
+                        <span class="absolute -left-[31px] sm:-left-[39px] top-5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-warmGray"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                             <span class="px-2.5 py-0.5 rounded-md bg-primary text-white text-xs font-bold">12월</span>
-                            <span class="text-[11px] font-medium text-primary bg-blue-50 px-2.5 py-0.5 rounded-full">활동보고서 · 포트폴리오</span>
+                            <span class="text-[11px] font-medium text-bronzeDark bg-bronzeLight border border-bronzeBorder/70 px-2.5 py-0.5 rounded-full">활동보고서 · 포트폴리오</span>
                         </div>
                         <p class="text-sm text-gray-700">활동평가, 우수회원 선정, 개인 포트폴리오 제작</p>
                     </div>
@@ -596,42 +604,42 @@
     <section id="principles" class="py-20 bg-white">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">운영 원칙 및 성과관리</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">운영 원칙 및 성과관리</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="max-w-3xl mx-auto space-y-3 reveal">
-                <div class="bg-gray-50/80 border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
+                <div class="bg-warmGray border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                     <div class="sm:w-36 shrink-0 flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                        <span class="font-bold text-gray-900 text-sm">정기 운영</span>
+                        <span class="font-bold text-primary text-sm">정기 운영</span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed">정기회의 주 1회 / 격주 1회, 자격증 스터디 주 1~2회, 공모전 집중기간 팀별 회의</p>
                 </div>
-                <div class="bg-gray-50/80 border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
+                <div class="bg-warmGray border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                     <div class="sm:w-36 shrink-0 flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                        <span class="font-bold text-gray-900 text-sm">성과 중심 관리</span>
+                        <span class="font-bold text-primary text-sm">성과 중심 관리</span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed">출석보다 결과물 중심 — 출품작·진도·보고서·발표자료·콘텐츠</p>
                 </div>
-                <div class="bg-gray-50/80 border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
+                <div class="bg-warmGray border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                     <div class="sm:w-36 shrink-0 flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                        <span class="font-bold text-gray-900 text-sm">월말 회고</span>
+                        <span class="font-bold text-primary text-sm">월말 회고</span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed">매월 잘한 점 · 개선점 · 다음 달 목표 기록</p>
                 </div>
-                <div class="bg-gray-50/80 border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
+                <div class="bg-warmGray border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                     <div class="sm:w-36 shrink-0 flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                        <span class="font-bold text-gray-900 text-sm">자료 축적</span>
+                        <span class="font-bold text-primary text-sm">자료 축적</span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed">보고서·PPT·영상·사진·학습노트 → 공용 자료실 정리, 지식자산화</p>
                 </div>
-                <div class="bg-gray-50/80 border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
+                <div class="bg-warmGray border border-gray-200 rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                     <div class="sm:w-36 shrink-0 flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                        <span class="font-bold text-gray-900 text-sm">대외 연계</span>
+                        <span class="font-bold text-primary text-sm">대외 연계</span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed">교수·졸업생·현직자·유관기관 멘토링 및 특강·세미나</p>
                 </div>
@@ -640,10 +648,10 @@
     </section>
 
     <!-- 8. 기대 효과 -->
-    <section id="effects" class="py-20 bg-gray-50">
+    <section id="effects" class="py-20 bg-warmGray">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-bold text-gray-900 mb-3">기대 효과</h2>
+                <h2 class="text-3xl font-bold text-primary mb-3">기대 효과</h2>
                 <div class="w-12 h-1 bg-secondary mx-auto"></div>
             </div>
             <div class="grid md:grid-cols-4 gap-5 mb-12 reveal">
@@ -664,10 +672,10 @@
                     <p class="text-xs text-gray-500 leading-relaxed">학과 선후배, 졸업생, 현직자, 외부 참가자와의 교류 기반</p>
                 </div>
             </div>
-            <div class="bg-primary rounded-xl p-6 text-center text-white reveal">
+            <div class="bg-primary border border-secondary/30 rounded-xl p-6 text-center text-white reveal">
                 <p class="text-sm md:text-base font-medium">
-                    직접 분석 · 실전 경험 · 취업 포트폴리오 전환 <span class="hidden md:inline">—</span><br class="block md:hidden mt-1">
-                    <strong class="inline-block">전공 실무형 동아리</strong>
+                    직접 분석 · 실전 경험 · 취업 포트폴리오 전환 <span class="hidden md:inline text-secondary">—</span><br class="block md:hidden mt-1">
+                    <strong class="inline-block text-[#E8D5A7]">전공 실무형 동아리</strong>
                 </p>
             </div>
         </div>
@@ -677,9 +685,9 @@
     <footer class="bg-white pt-8 pb-28 border-t border-gray-200">
         <div class="max-w-5xl mx-auto px-4 text-center">
             <div class="flex justify-center mb-3">
-                <img src="favicon.png" alt="PRIME Logo" class="h-12 object-contain">
+                <img src="logo_mark.png" alt="PRIME Logo" class="h-11 w-11 object-contain">
             </div>
-            <p class="text-xl font-bold text-primary tracking-tighter mb-1">PRIME.</p>
+            <p class="text-xl font-bold text-primary tracking-tighter mb-1">PRIME<span class="text-secondary">.</span></p>
             <p class="text-gray-400 text-xs">수원대학교 도시부동산학과 학술·진로 동아리</p>
             <p class="text-gray-300 text-xs mt-4">&copy; 2026 PRIME Club. All rights reserved.</p>
         </div>
@@ -687,50 +695,50 @@
 
     <!-- 하단 고정 플로팅 액션 바 -->
     <div class="fixed bottom-3 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[420px] z-40" style="padding-bottom: env(safe-area-inset-bottom);">
-        <div class="bg-white/95 backdrop-blur-md border border-gray-200 shadow-lg rounded-2xl p-2 flex items-center gap-2">
-            <button type="button" onclick="sharePrimePage()" class="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+        <div class="bg-white/95 backdrop-blur-md border border-bronzeBorder shadow-lg rounded-2xl p-2 flex items-center gap-2">
+            <button type="button" onclick="sharePrimePage()" class="px-3.5 py-2.5 rounded-xl bg-warmGray hover:bg-bronzeLight text-gray-700 border border-gray-200/80 text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
                 <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                 <span>공유</span>
             </button>
-            <button type="button" onclick="handleInstaClick()" class="px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+            <button type="button" onclick="handleInstaClick()" class="px-3.5 py-2.5 rounded-xl bg-bronzeLight hover:bg-[#EFE9D8] text-bronzeDark border border-bronzeBorder text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
                 <span>인스타</span>
             </button>
-            <button type="button" onclick="openApplyModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-primary hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-1.5 transition">
+            <button type="button" onclick="openApplyModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-primary hover:bg-primaryHover text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-1.5 transition">
                 <span>가입 문의 · 지원 안내</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                <svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
             </button>
         </div>
     </div>
 
     <!-- 가입·문의 바텀시트 모달 -->
     <div id="apply-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-0 sm:p-4" onclick="if(event.target===this) closeApplyModal()">
-        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl border border-gray-100">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl border border-bronzeBorder">
             <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-4 sm:hidden"></div>
             <div class="flex items-start justify-between mb-4">
                 <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-primary text-[11px] font-bold mb-1">PRIME RECRUIT</span>
-                    <h3 class="text-lg font-bold text-gray-900">가입 문의 및 지원 안내</h3>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-bronzeLight border border-bronzeBorder text-bronzeDark text-[11px] font-bold mb-1">PRIME RECRUIT</span>
+                    <h3 class="text-lg font-bold text-primary">가입 문의 및 지원 안내</h3>
                 </div>
                 <button type="button" onclick="closeApplyModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <div class="space-y-2.5 text-sm mb-5">
-                <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
-                    <p class="text-xs font-bold text-primary mb-1">모집 대상</p>
+                <div class="bg-warmGray rounded-xl p-3.5 border border-gray-200/80">
+                    <p class="text-xs font-bold text-bronzeDark mb-1">모집 대상</p>
                     <p class="text-gray-700 text-xs leading-relaxed">수원대학교 도시부동산학과 재학생 (전공 실무·자격증·공모전 관심자)</p>
                 </div>
-                <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
-                    <p class="text-xs font-bold text-primary mb-1">모집 시기 및 문의처</p>
+                <div class="bg-warmGray rounded-xl p-3.5 border border-gray-200/80">
+                    <p class="text-xs font-bold text-bronzeDark mb-1">모집 시기 및 문의처</p>
                     <p class="text-gray-700 text-xs leading-relaxed">학기 초 정기 모집 및 상시 문의 — 학과 공지 또는 PRIME 운영진(실장 오세현 · 부실장 이혁원)</p>
                 </div>
             </div>
             <div class="flex gap-2">
-                <button type="button" onclick="sharePrimePage()" class="flex-1 py-3 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-primary text-xs font-bold transition">
+                <button type="button" onclick="sharePrimePage()" class="flex-1 py-3 px-4 rounded-xl bg-bronzeLight hover:bg-[#EFE9D8] text-bronzeDark border border-bronzeBorder text-xs font-bold transition">
                     소개 링크 복사하기
                 </button>
-                <button type="button" id="apply-direct-btn" onclick="handleApplyDirect()" class="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-blue-800 text-white text-xs font-bold transition">
+                <button type="button" id="apply-direct-btn" onclick="handleApplyDirect()" class="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primaryHover text-white text-xs font-bold transition">
                     확인
                 </button>
             </div>
@@ -738,7 +746,7 @@
     </div>
 
     <!-- 토스트 알림 -->
-    <div id="prime-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-gray-900/90 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="prime-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-primary text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
         링크가 복사되었습니다
     </div>
 
@@ -814,7 +822,7 @@
                 desc: '전체 운영 · 대외협력',
                 img: 'leader_oh.jpg',
                 badgeClass: 'bg-primary text-white',
-                cardClass: 'border-2 border-primary/30 shadow-md',
+                cardClass: 'border-2 border-secondary/65 shadow-md',
                 frameClass: '',
                 imgClass: 'object-cover object-top scale-[1.09] origin-[50%_18%]'
             },
@@ -824,7 +832,7 @@
                 desc: '내부 운영 · 회의록',
                 img: 'leader_lee.jpg',
                 badgeClass: 'bg-secondary text-white',
-                cardClass: 'border border-blue-200 shadow-sm',
+                cardClass: 'border border-bronzeBorder shadow-sm',
                 frameClass: '',
                 imgClass: 'object-cover object-top scale-[1.09] origin-[50%_16%]'
             },
@@ -833,7 +841,7 @@
                 name: '김겸',
                 desc: 'SNS · 콘텐츠',
                 img: 'leader_kimg.jpg',
-                badgeClass: 'bg-blue-50 text-primary border border-blue-200',
+                badgeClass: 'bg-bronzeLight text-bronzeDark border border-bronzeBorder',
                 cardClass: 'border border-gray-200 shadow-sm',
                 frameClass: 'pt-2.5',
                 imgClass: 'object-cover object-top'
@@ -843,7 +851,7 @@
                 name: '김인휘',
                 desc: '공모전 · 답사',
                 img: 'leader_kimih.jpg',
-                badgeClass: 'bg-blue-50 text-primary border border-blue-200',
+                badgeClass: 'bg-bronzeLight text-bronzeDark border border-bronzeBorder',
                 cardClass: 'border border-gray-200 shadow-sm',
                 frameClass: '',
                 imgClass: 'object-cover object-top scale-[1.16] origin-[50%_12%]'
@@ -853,7 +861,7 @@
                 name: '정지우',
                 desc: '예산 · 지원사업',
                 img: 'leader_jung.jpg',
-                badgeClass: 'bg-blue-50 text-primary border border-blue-200',
+                badgeClass: 'bg-bronzeLight text-bronzeDark border border-bronzeBorder',
                 cardClass: 'border border-gray-200 shadow-sm',
                 frameClass: 'pt-1',
                 imgClass: 'object-cover object-top scale-[1.03] origin-[50%_14%]'
@@ -1002,9 +1010,9 @@
                 return `<button type="button" onclick="renderSpots(${i})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
                     active
                         ? 'bg-primary text-white shadow-sm'
-                        : 'bg-gray-100 text-gray-600 hover:bg-blue-50 hover:text-primary'
+                        : 'bg-warmGray border border-gray-200 text-gray-600 hover:bg-bronzeLight hover:text-primary'
                 }">
-                    <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-blue-300' : 'bg-gray-400'}"></span>
+                    <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-secondary' : 'bg-gray-400'}"></span>
                     <span>${s.name}</span>
                 </button>`;
             }).join('');
@@ -1014,17 +1022,17 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-2">
                         <span class="text-base sm:text-lg font-extrabold text-primary">${cur.name}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white border border-blue-200 text-primary text-[11px] font-bold">${cur.type}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-white border border-bronzeBorder text-bronzeDark text-[11px] font-bold">${cur.type}</span>
                     </div>
                     <span class="text-xs text-gray-500">${cur.zone}</span>
                 </div>
                 <p class="text-sm text-gray-700 leading-relaxed mb-3.5">${cur.focus}</p>
                 <div class="flex flex-wrap gap-1.5 mb-3.5">
-                    ${cur.tags.map(t => `<span class="px-2.5 py-0.5 bg-white border border-gray-200 text-gray-700 rounded-md text-xs font-medium">#${t}</span>`).join('')}
+                    ${cur.tags.map(t => `<span class="px-2.5 py-0.5 bg-white border border-bronzeBorder/80 text-gray-700 rounded-md text-xs font-medium">#${t}</span>`).join('')}
                 </div>
-                <div class="pt-3 border-t border-blue-100/80 flex flex-wrap items-center gap-2">
+                <div class="pt-3 border-t border-bronzeBorder/80 flex flex-wrap items-center gap-2">
                     <span class="px-2 py-0.5 rounded bg-primary text-white text-[11px] font-bold">주요 산출물</span>
-                    <span class="text-xs text-primary font-semibold">${cur.output}</span>
+                    <span class="text-xs text-bronzeDark font-semibold">${cur.output}</span>
                 </div>
             `;
         }
